@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JSB Design System — Step 01
 
-## Getting Started
+## Overview
 
-First, run the development server:
+This project is a custom design system built for JSB Business Solutions Group, a Detroit-based consulting firm focused on operations, financial readiness, and business growth.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The goal of this project was to create a clean, consistent, and professional UI system using Next.js. It includes reusable components, design tokens, and structured layout patterns that can be used to build a full website.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* Next.js
+* React
+* TypeScript
+* CSS Variables
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## How to Run
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies:
+   npm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+2. Start the server:
+   npm run dev
 
-## Deploy on Vercel
+3. Open:
+   http://localhost:3000
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Components Included
+
+* Color System
+* Typography
+* Spacing
+* Badges
+* Buttons
+* Cards
+* Forms
+* Alerts
+* Table
+* Modal
+* Toast
+
+---
+
+## Design Approach
+
+* Clean and professional layout
+* Consistent spacing and typography
+* Reusable components
+* Inspired by modern UI (Stripe / Apple style)
+
+---
+
+## AI Usage
+
+AI was used to help with:
+
+* building components
+* improving layout
+* debugging issues
+
+Manual work was needed to refine the design and fix errors.
+
+---
+
+## Challenges
+
+* Fixing hydration issues in Next.js
+* Making the UI look professional instead of basic
+* Keeping consistency across all sections
+
+---
+
+## Outcome
+
+A clean and scalable design system that demonstrates reusable UI components and strong frontend structure.
+
+---
+
+## Author
+
+Salwa Ibrahim
+Software Engineering & Cybersecurity Graduate
+Mesa, Arizona
