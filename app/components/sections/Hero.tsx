@@ -1,5 +1,120 @@
 "use client";
-import React from "react";
+import { useState } from "react";
+
+function StatCard({
+  stat,
+  label,
+  sub,
+  accent,
+}: {
+  stat?: string;
+  label: string;
+  sub: string;
+  accent?: boolean;
+}) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        border: `1px solid ${hovered ? "rgba(242,201,76,0.3)" : "rgba(255,255,255,0.07)"}`,
+        borderRadius: "14px",
+        padding: "22px 24px",
+        background: hovered ? "rgba(242,201,76,0.04)" : "rgba(255,255,255,0.03)",
+        transform: hovered ? "translateY(-2px)" : "translateY(0)",
+        transition: "all 0.2s ease",
+        cursor: "default",
+      }}
+    >
+      {stat && (
+        <div style={{
+          fontFamily: "var(--font-heading)",
+          fontSize: "36px",
+          fontWeight: 700,
+          color: "#F2C94C",
+          lineHeight: 1,
+          marginBottom: "6px",
+          letterSpacing: "-0.03em",
+        }}>
+          {stat}
+        </div>
+      )}
+      <div style={{
+        fontFamily: "var(--font-body)",
+        fontSize: "14px",
+        fontWeight: 700,
+        color: "#e8eaef",
+        marginBottom: "6px",
+      }}>
+        {label}
+      </div>
+      <div style={{
+        fontFamily: "var(--font-body)",
+        fontSize: "13px",
+        color: "#6b7280",
+        lineHeight: 1.65,
+      }}>
+        {sub}
+      </div>
+    </div>
+  );
+}
+
+function PrimaryButton({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: "#F2C94C",
+        color: "#0A1A33",
+        border: "none",
+        borderRadius: "10px",
+        padding: "15px 28px",
+        fontWeight: 700,
+        fontSize: "15px",
+        fontFamily: "var(--font-body)",
+        cursor: "pointer",
+        boxShadow: hovered
+          ? "0 10px 28px rgba(242,201,76,0.4)"
+          : "0 4px 14px rgba(242,201,76,0.25)",
+        transform: hovered ? "translateY(-2px)" : "translateY(0)",
+        transition: "all 0.2s ease",
+        letterSpacing: "0.01em",
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function GhostButton({ children }: { children: React.ReactNode }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <button
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: hovered ? "rgba(255,255,255,0.07)" : "transparent",
+        color: "#e8eaef",
+        border: "1px solid rgba(255,255,255,0.15)",
+        borderRadius: "10px",
+        padding: "15px 28px",
+        fontWeight: 600,
+        fontSize: "15px",
+        fontFamily: "var(--font-body)",
+        cursor: "pointer",
+        transition: "all 0.2s ease",
+        letterSpacing: "0.01em",
+      }}
+    >
+      {children}
+    </button>
+  );
+}
 
 export default function Hero() {
   return (
@@ -7,197 +122,201 @@ export default function Hero() {
       id="hero"
       style={{
         padding: "120px 24px",
-        background: "radial-gradient(circle at 40% 20%, #0b0b10 0%, #000 100%)",
+        background: "linear-gradient(135deg, #060d18 0%, #0A1A33 60%, #0d1f3a 100%)",
         color: "white",
+        position: "relative",
+        overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          maxWidth: "1200px",
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1.2fr 0.8fr",
-          gap: "64px",
-          alignItems: "center",
-        }}
-      >
-        {/* === LEFT PANEL === */}
+      {/* Decorative glow */}
+      <div style={{
+        position: "absolute",
+        top: "-120px",
+        left: "-80px",
+        width: "500px",
+        height: "500px",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(242,201,76,0.07) 0%, transparent 70%)",
+        pointerEvents: "none",
+      }} />
+      <div style={{
+        position: "absolute",
+        bottom: "-100px",
+        right: "10%",
+        width: "400px",
+        height: "400px",
+        borderRadius: "50%",
+        background: "radial-gradient(circle, rgba(59,130,246,0.05) 0%, transparent 70%)",
+        pointerEvents: "none",
+      }} />
+
+      <div style={{
+        maxWidth: "1120px",
+        margin: "0 auto",
+        display: "grid",
+        gridTemplateColumns: "1.2fr 0.9fr",
+        gap: "72px",
+        alignItems: "center",
+        position: "relative",
+        zIndex: 1,
+      }}>
+
+        {/* LEFT */}
         <div>
-          <p
-            style={{
-              color: "#dcb257",
-              letterSpacing: "2px",
-              fontSize: "14px",
-              marginBottom: "20px",
-              textTransform: "uppercase",
-              fontWeight: 600,
-            }}
-          >
-            JSB Business Solutions Group
-          </p>
-
-          <h1
-            style={{
-              fontSize: "64px",
-              lineHeight: 1.15,
-              margin: "0 0 32px 0",
-              maxWidth: "760px",
-              color: "#e8eaef",
+          {/* Eyebrow */}
+          <div style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "rgba(242,201,76,0.1)",
+            border: "1px solid rgba(242,201,76,0.2)",
+            borderRadius: "999px",
+            padding: "6px 14px 6px 8px",
+            marginBottom: "28px",
+          }}>
+            <div style={{
+              width: "22px", height: "22px", borderRadius: "50%",
+              background: "#F2C94C",
+              display: "flex", alignItems: "center", justifyContent: "center",
+            }}>
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#0A1A33" strokeWidth="3">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
+            <span style={{
+              fontFamily: "var(--font-body)",
+              fontSize: "12px",
               fontWeight: 700,
-            }}
-          >
-            Strategic guidance for entrepreneurs making serious
-            <br /> business decisions.
-          </h1>
-
-          <p
-            style={{
-              fontSize: "20px",
-              lineHeight: 1.65,
-              color: "#c4c7cc",
-              maxWidth: "700px",
-              marginBottom: "40px",
-            }}
-          >
-            We help business owners strengthen operations, improve financial
-            readiness, and build sustainable growth strategies backed by real
-            experience.
-          </p>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "18px",
-              flexWrap: "wrap",
-              marginBottom: "32px",
-            }}
-          >
-            <button
-              style={{
-                background:
-                  "linear-gradient(180deg, #dcb257 0%, #c89b3c 100%)",
-                color: "#0f1724",
-                border: "none",
-                borderRadius: "10px",
-                padding: "16px 28px",
-                fontWeight: 700,
-                cursor: "pointer",
-                boxShadow: "0 4px 8px rgba(0,0,0,0.2)",
-                transition:
-                  "transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-2px)";
-                e.currentTarget.style.boxShadow =
-                  "0 8px 16px rgba(0,0,0,0.3)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow =
-                  "0 4px 8px rgba(0,0,0,0.2)";
-              }}
-            >
-              Schedule a Free Strategy Call
-            </button>
-
-            <button
-              style={{
-                background: "transparent",
-                color: "#e8eaef",
-                border: "1px solid rgba(255,255,255,0.2)",
-                borderRadius: "10px",
-                padding: "16px 28px",
-                fontWeight: 600,
-                cursor: "pointer",
-                transition: "all 0.25s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "transparent";
-              }}
-            >
-              View Services
-            </button>
+              color: "#F2C94C",
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+            }}>
+              JSB Business Solutions Group
+            </span>
           </div>
 
-          <p
-            style={{
-              color: "#9ca3af",
-              fontSize: "15px",
-              margin: 0,
-            }}
-          >
-            Trusted by entrepreneurs across multiple industries with 40+ years
-            of combined leadership experience.
+          {/* H1 */}
+          <h1 style={{
+            fontFamily: "var(--font-heading)",
+            fontSize: "clamp(40px, 5vw, 64px)",
+            lineHeight: 1.1,
+            fontWeight: 700,
+            letterSpacing: "-0.03em",
+            color: "#ffffff",
+            margin: "0 0 24px 0",
+            maxWidth: "680px",
+          }}>
+            Strategic guidance for entrepreneurs making{" "}
+            <span style={{ color: "#F2C94C" }}>serious decisions.</span>
+          </h1>
+
+          {/* Body */}
+          <p style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "19px",
+            lineHeight: 1.75,
+            color: "#9ca3af",
+            maxWidth: "580px",
+            margin: "0 0 40px 0",
+          }}>
+            We help business owners strengthen operations, improve financial
+            readiness, and build sustainable growth strategies backed by
+            real experience.
           </p>
+
+          {/* CTAs */}
+          <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", marginBottom: "48px" }}>
+            <PrimaryButton>Schedule a Free Strategy Call</PrimaryButton>
+            <GhostButton>View Services</GhostButton>
+          </div>
+
+          {/* Trust bar */}
+          <div style={{
+            display: "flex",
+            gap: "28px",
+            flexWrap: "wrap",
+            paddingTop: "32px",
+            borderTop: "1px solid rgba(255,255,255,0.07)",
+          }}>
+            {[
+              { icon: "🏙️", text: "Detroit-based" },
+              { icon: "📊", text: "40+ years experience" },
+              { icon: "🤝", text: "Advisor-led" },
+            ].map((item) => (
+              <div key={item.text} style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                fontFamily: "var(--font-body)",
+                fontSize: "13px",
+                color: "#6b7280",
+              }}>
+                <span style={{ fontSize: "16px" }}>{item.icon}</span>
+                {item.text}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* === RIGHT PANEL === */}
-        <div
-          style={{
-            background: "rgba(17,17,17,0.8)",
-            border: "1px solid rgba(255,255,255,0.05)",
-            borderRadius: "20px",
-            padding: "36px",
-            display: "grid",
-            gap: "20px",
-            boxShadow: "0 20px 50px rgba(0,0,0,0.35)",
-          }}
-        >
-          {[
-            {
-              title: "40+",
-              subtitle: "Years of combined experience",
-              text: "Leadership across operations, finance, HR, legal, and long‑term growth strategy.",
-            },
-            {
-              subtitle: "Detroit‑based, advisor‑led",
-              text: "A consulting partner built for serious business owners who need practical decisions, not vague advice.",
-            },
-            {
-              subtitle: "Core focus",
-              text: "Operations consulting • Financial readiness • Growth planning • Business advisory",
-            },
-          ].map((card, i) => (
-            <div
-              key={i}
-              style={{
-                border: "1px solid rgba(255,255,255,0.08)",
-                borderRadius: "14px",
-                padding: "22px",
-                background: "#111",
-                transition: "transform 0.25s ease, box-shadow 0.25s ease",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.boxShadow =
-                  "0 10px 20px rgba(0,0,0,0.35)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = "translateY(0)";
-                e.currentTarget.style.boxShadow = "none";
-              }}
-            >
-              {card.title && (
-                <div
-                  style={{
-                    color: "#dcb257",
-                    fontSize: "32px",
-                    fontWeight: 700,
-                    marginBottom: "6px",
-                  }}
-                >
-                  {card.title}
-                </div>
-              )}
-              <div style={{ fontWeight: 600, marginBottom: "6px" }}>
-                {card.subtitle}
+        {/* RIGHT */}
+        <div style={{ display: "grid", gap: "14px" }}>
+          {/* Top label */}
+          <div style={{
+            fontSize: "11px",
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: "#4b5563",
+            fontFamily: "var(--font-body)",
+            fontWeight: 700,
+            paddingLeft: "2px",
+          }}>
+            Why JSB
+          </div>
+
+          <StatCard
+            stat="40+"
+            label="Years of Combined Experience"
+            sub="Leadership across operations, finance, HR, legal, and long-term growth strategy."
+          />
+          <StatCard
+            label="Detroit-Based, Advisor-Led"
+            sub="A consulting partner built for serious business owners who need practical decisions — not vague advice."
+          />
+          <StatCard
+            label="Core Services"
+            sub="Operations consulting · Financial readiness · Growth planning · Business advisory"
+          />
+
+          {/* CTA nudge */}
+          <div style={{
+            background: "rgba(242,201,76,0.08)",
+            border: "1px solid rgba(242,201,76,0.18)",
+            borderRadius: "14px",
+            padding: "18px 22px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "16px",
+          }}>
+            <div>
+              <div style={{ fontFamily: "var(--font-body)", fontSize: "13px", fontWeight: 700, color: "#F2C94C", marginBottom: "2px" }}>
+                Free 30-min strategy call
               </div>
-              <div style={{ color: "#9ca3af", lineHeight: 1.6 }}>{card.text}</div>
+              <div style={{ fontFamily: "var(--font-body)", fontSize: "12px", color: "#6b7280" }}>
+                No commitment. Just clarity.
+              </div>
             </div>
-          ))}
+            <div style={{
+              width: "36px", height: "36px", borderRadius: "50%",
+              background: "#F2C94C",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              flexShrink: 0,
+            }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A1A33" strokeWidth="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
     </section>

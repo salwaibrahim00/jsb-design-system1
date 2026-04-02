@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import Sidebar from "./components/sections/Sidebar";
 import Navbar from "./components/sections/Navbar";
 import Hero from "./components/sections/Hero";
 import Footer from "./components/sections/Footer";
-
 import Breadcrumb from "./components/ui/Breadcrumb";
 import ColorPalette from "./components/ui/ColorPalette";
 import Typography from "./components/ui/Typography";
@@ -16,62 +17,74 @@ import AlertsShowcase from "./components/ui/AlertsShowcase";
 import TableShowcase from "./components/ui/TableShowcase";
 import ModalShowcase from "./components/ui/ModalShowcase";
 import ToastShowcase from "./components/ui/ToastShowcase";
-import { useRevealOnScroll } from "./lib/useRevealOnScroll";
 
 export default function Home() {
-  useRevealOnScroll();
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+
+    const elements = main.querySelectorAll("[data-reveal]");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: main,
+        threshold: 0.08,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <Breadcrumb />
+    <div
+      style={{
+        display: "flex",
+        height: "100vh",
+        background: "var(--color-background)",
+        overflow: "hidden", // ✅ prevents any outer scroll
+      }}
+    >
+      <Sidebar />
 
-      <div data-reveal>
-        <ColorPalette />
-      </div>
+      <main
+        ref={mainRef}
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          minHeight: 0,
+          minWidth: 0, // ✅ THE fix — prevents content clipping on the left
+        }}
+      >
+        <Navbar />
+        <Hero />
+        <Breadcrumb />
 
-      <div data-reveal>
-        <Typography />
-      </div>
+        <div id="colors" data-reveal><ColorPalette /></div>
+        <div id="type" data-reveal><Typography /></div>
+        <div id="spacing" data-reveal><SpacingScale /></div>
+        <div id="badges" data-reveal><BadgesShowcase /></div>
+        <div id="buttons" data-reveal><ButtonsShowcase /></div>
+        <div id="cards" data-reveal><CardsShowcase /></div>
+        <div id="forms" data-reveal><FormsShowcase /></div>
+        <div id="alerts" data-reveal><AlertsShowcase /></div>
+        <div id="tables" data-reveal><TableShowcase /></div>
+        <div id="modals" data-reveal><ModalShowcase /></div>
+        <div id="toasts" data-reveal><ToastShowcase /></div>
 
-      <div data-reveal>
-        <SpacingScale />
-      </div>
-
-      <div data-reveal>
-        <BadgesShowcase />
-      </div>
-
-      <div data-reveal>
-        <ButtonsShowcase />
-      </div>
-
-      <div data-reveal>
-        <CardsShowcase />
-      </div>
-
-      <div data-reveal>
-        <FormsShowcase />
-      </div>
-
-      <div data-reveal>
-        <AlertsShowcase />
-      </div>
-
-      <div data-reveal>
-        <TableShowcase />
-      </div>
-
-      <div data-reveal>
-        <ModalShowcase />
-      </div>
-
-      <div data-reveal>
-        <ToastShowcase />
-      </div>
-
-      <Footer />
-    </main>
+        <Footer />
+      </main>
+    </div>
   );
 }

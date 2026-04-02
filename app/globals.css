@@ -1,100 +1,108 @@
+/* ============================================================
+   JSB DESIGN SYSTEM — Global Styles
+   Business Solutions Group
+   ============================================================ */
+
+/* ===== Design Tokens ===== */
 :root {
-  /* === Fonts === */
+  /* Fonts */
   --font-heading: "Merriweather", "Times New Roman", serif;
   --font-body: "Lato", Arial, sans-serif;
 
-  /* === JSB Color Tokens === */
+  /* Backgrounds */
   --color-background: #f7f4ee;
   --color-surface: #ffffff;
   --color-surface-elevated: #fcfaf6;
+
+  /* Borders */
   --color-border: #d8d0c2;
 
+  /* Text */
   --color-text-primary: #142235;
   --color-text-secondary: #31445e;
   --color-text-muted: #6c7a8c;
 
+  /* Brand Accent */
   --color-accent: #c89b3c;
   --color-accent-hover: #af842d;
   --color-accent-foreground: #0f1724;
 
+  /* Semantic */
   --color-destructive: #b84040;
   --color-success: #2f7a51;
+  --color-warning: #c27c00;
+  --color-info: #3b82f6;
 
-  /* === Typography Scale === */
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-base: 16px;
-  --text-lg: 18px;
-  --text-xl: 20px;
-  --text-2xl: 24px;
-  --text-3xl: 30px;
-  --text-4xl: 40px;
-  --text-5xl: 56px;
-
-  /* === Layout Tokens === */
+  /* Radius */
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
 
+  /* Shadows */
   --shadow-soft: 0 2px 6px rgba(0, 0, 0, 0.05);
   --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 12px rgba(16, 35, 63, 0.04);
+  --shadow-elevated: 0 8px 32px rgba(16, 35, 63, 0.10);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Layout */
+  --max-width: 960px;
+  --sidebar-width: 260px;
 }
 
-/* === Dark Theme (Optional) === */
-[data-theme="dark"] {
-  --color-background: #0a0f1a;
-  --color-surface: #111a26;
-  --color-surface-elevated: #162133;
-  --color-border: #253045;
-
-  --color-text-primary: #f7f4ee;
-  --color-text-secondary: #c7cad0;
-  --color-text-muted: #9ca3af;
-
-  --color-accent: #dcb257;
-  --color-accent-hover: #c89b3c;
-  --color-accent-foreground: #0a0f1a;
-}
-
-/* === Base Styles === */
-* {
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-}
-
-html,
-body {
   margin: 0;
   padding: 0;
+}
+
+/* ===== Base ===== */
+html,
+body {
+  height: 100%;
   background: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   line-height: 1.6;
-  scroll-behavior: smooth;
+  /* ❌ No scroll-behavior: smooth — conflicts with scrollIntoView on <main> */
 }
 
-body {
-  overflow-x: hidden;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-primary);
-  line-height: 1.25;
-  margin: 0 0 1rem;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0; /* components control their own spacing */
 }
 
 p {
-  font-family: var(--font-body);
   color: var(--color-text-secondary);
-  margin-bottom: 1rem;
+  line-height: 1.7;
+  margin: 0; /* components control their own spacing */
 }
 
+/* ===== Links ===== */
 a {
   color: var(--color-accent);
   text-decoration: none;
@@ -105,73 +113,142 @@ a:hover {
   color: var(--color-accent-hover);
 }
 
-/* === Interactive Elements === */
+/* ===== Form Elements ===== */
 button,
 input,
 select,
 textarea {
   font-family: inherit;
-  transition: all 0.25s ease;
   border-radius: var(--radius-md);
 }
 
-input:focus,
-select:focus,
-textarea:focus,
-button:focus {
+/* Only show focus ring on keyboard nav — not on mouse click */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: none;
   border-color: var(--color-accent);
-  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.3);
+  box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.2);
 }
 
-/* === Utility Classes === */
-.shadow-soft {
-  box-shadow: var(--shadow-soft);
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.shadow-hover {
-  box-shadow: var(--shadow-hover);
-}
-
-.rounded-md {
-  border-radius: var(--radius-md);
-}
-
+/* ===== Layout ===== */
 .container {
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 48px;
 }
 
-/* === Section Rhythm === */
-section {
-  padding: 80px 0;
-}
-
-/* === Animations === */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in {
-  animation: fadeInUp 0.4s ease forwards;
-}
-
+/* ===== Reveal Animation ===== */
+/*
+  Elements start hidden.
+  IntersectionObserver in page.tsx adds .is-visible
+  when the element enters the scroll viewport.
+  Each section staggers via its own delay if needed.
+*/
 [data-reveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 
-[data-reveal].revealed {
+[data-reveal].is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Stagger children inside a reveal container */
+[data-reveal].is-visible > *:nth-child(1) { transition-delay: 0ms; }
+[data-reveal].is-visible > *:nth-child(2) { transition-delay: 80ms; }
+[data-reveal].is-visible > *:nth-child(3) { transition-delay: 160ms; }
+[data-reveal].is-visible > *:nth-child(4) { transition-delay: 240ms; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8d0c2;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ===== Text Selection ===== */
+::selection {
+  background: rgba(200, 155, 60, 0.2);
+  color: var(--color-text-primary);
+}
+
+/* ===== Utility Classes ===== */
+
+/* Typography */
+.text-display {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.text-heading {
+  font-family: var(--font-heading);
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.text-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Surfaces */
+.card {
+  background: var(--color-surface);
+  border: 1px solid rgba(20, 34, 53, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card-elevated {
+  background: var(--color-surface);
+  border: 1px solid rgba(20, 34, 53, 0.08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Section spacing — consistent rhythm across all sections */
+.section {
+  padding: var(--space-24) var(--space-6);
+}
+
+.section-header {
+  margin-bottom: var(--space-16);
 }
